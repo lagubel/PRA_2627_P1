@@ -13,6 +13,8 @@ public:
     Square(std::string color, Point2D* vertices);
 
     void set_vertices(Point2D* vertices) override;
+    using Rectangle::print;
+    void print(std::ostream &out) const override;
 
     friend std::ostream& operator<<(std::ostream &out, const Square &s);
 };
