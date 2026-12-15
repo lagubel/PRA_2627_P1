@@ -2,7 +2,9 @@
 #define SHAPE_H
 
 #include <string>
+#include <ostream>
 #include "Point2D.h"
+
 
 class Shape {
     protected:
@@ -19,6 +21,7 @@ class Shape {
 	    virtual double area() const = 0;
 	    virtual double perimeter() const = 0;
 	    virtual void translate(double incX, double incY) = 0;
+		virtual void print(std::ostream &out) const = 0; 
 };
-
+std::ostream& operator<<(std::ostream &out, const Shape &s); 
 #endif
