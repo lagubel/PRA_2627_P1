@@ -1,11 +1,13 @@
 #include "Rectangle.h"
 #include <stdexcept>
+#include <cmath>
+static bool eq(double a, double b) { return std::fabs(a - b) < 1e-9; }
 bool Rectangle::check(Point2D* vertices) {
 double d01 = Point2D::distance(vertices[0], vertices[1]);
 double d23 = Point2D::distance(vertices[2], vertices[3]);
 double d12 = Point2D::distance(vertices[1], vertices[2]);
 double d30 = Point2D::distance(vertices[3], vertices[0]);
-return (d01 == d23) && (d12 == d30);
+return eq(d01, d23) && eq(d12, d30);
 }
 Rectangle::Rectangle() : Shape("red") {
 vs = new Point2D[N_VERTICES];
@@ -74,8 +76,12 @@ vs[i].x += incX;
 vs[i].y += incY;
 }
 }
-void Rectangle::print() {
-std::cout << this;
+void Rectangle::print() const {
+print(std::cout);
+}
+void Rectangle::print(std::ostream &out) const {
+out << *this;
+}
 }
 std::ostream& operator<<(std::ostream &out, const Rectangle &r) {
 out << "[Rectangle: color = " << r.color << "; v0 = " << r.vs[0]
