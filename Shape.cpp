@@ -21,3 +21,7 @@ void Shape::set_color(std::string c) {
 	}
 	this->color = c;
 }
+std::ostream& operator<<(std::ostream &out, const Shape &s) {
+	s.print(out);
+	return out;
+}
