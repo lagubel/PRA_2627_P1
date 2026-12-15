@@ -18,7 +18,7 @@ shapes->append(shape);
 void Drawing::print_all() {
 for (int i = 0; i < shapes->size(); ++i) {
 Shape* s = shapes->get(i);
-std::cout << s << std::endl;
+std::cout << *s << std::endl;
 }
 }
 double Drawing::get_area_all_circles() {
