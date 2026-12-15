@@ -82,7 +82,6 @@ print(std::cout);
 void Rectangle::print(std::ostream &out) const {
 out << *this;
 }
-}
 std::ostream& operator<<(std::ostream &out, const Rectangle &r) {
 out << "[Rectangle: color = " << r.color << "; v0 = " << r.vs[0]
 << "; v1 = " << r.vs[1] << "; v2 = " << r.vs[2]
