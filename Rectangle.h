@@ -29,7 +29,8 @@ class Rectangle : public Shape {
 		double area() const override;
 		double perimeter() const override;
 		void translate(double incX, double inc) override;
-		void print();
+		void print() const;
+		virtual void print(std::ostream &out) const override;
 
 		friend std::ostream& operator<<(std::ostream &out, const Rectangle &r);
 
