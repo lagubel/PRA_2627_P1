@@ -38,4 +38,6 @@ std::ostream& operator<<(std::ostream &out, const Circle &c) {
 	out << "[Circle: color = " << c.color << "; center = " << c.center << "; radius = " << c.radius << "]";
 	return out;
 }
-
+void Circle::print(std::ostream &out) const {
+	out << *this;
+}
